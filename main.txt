@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shdow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div class="pricing">
+<h2 class="title">Basic Plan<h2>
+<p class="price">$9.99 /month</p>
+
+<ul class="features">
+<li>1 GB Storage</li>
+<li>Basic Support</li>
+<li>All Core Features</li>
+</ul>
+
+<button class="btn">Start Trial</button>
+</div>
+
+</body>
+</html>
+
+
+---NEW-CODE---
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.card {
+  width: 300px;
+  margin: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-price {
+  font-size: 18px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.card-features {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 15px 0;
+  text-align: left;
+}
+
+.card-features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.card-btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.card-btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+function createCard(title, price, features) {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const cardTitle = document.createElement('h2');
+  cardTitle.className = 'card-title';
+  cardTitle.textContent = title;
+
+  const cardPrice = document.createElement('p');
+  cardPrice.className = 'card-price';
+  cardPrice.textContent = price;
+
+  const featureList = document.createElement('ul');
+  featureList.className = 'card-features';
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    featureList.appendChild(li);
+  });
+
+  const button = document.createElement('button');
+  button.className = 'card-btn';
+  button.textContent = 'Start Trial';
+
+  card.appendChild(cardTitle);
+  card.appendChild(cardPrice);
+  card.appendChild(featureList);
+  card.appendChild(button);
+
+  return card;
+}
+
+// Example usage:
+const app = document.getElementById('app');
+
+app.appendChild(createCard('Basic Plan', '$9.99 /month', ['1 GB Storage', 'Basic Support', 'All Core Features']));
+app.appendChild(createCard('Pro Plan', '$19.99 /month', ['10 GB Storage', 'Priority Support', 'Advanced Features']));
+app.appendChild(createCard('Enterprise Plan', '$49.99 /month', ['Unlimited Storage', '24/7 Support', 'All Features']));
+</script>
+
+</body>
+</html>
+
+---PROMPT---
+
+Build a reusable pricing card component called Card(title, price, features) using HTML, CSS, and JavaScript. The card should have a modern, clean design with:
+
+    A bold title at the top
+
+    A prominent price below the title
+
+    A list of features displayed clearly
+
+    A "Start Trial" call-to-action button at the bottom
+
+Styling requirements:
+
+    White background with soft shadows and rounded corners
+
+    Responsive layout, centered on the page
+
+    Readable typography and balanced spacing
+
+    Hover effect on the button (e.g., a darker shade)
+
+The component should be fully reusable: calling createCard("Basic Plan", "$9.99 /month", ["1 GB Storage", "Basic Support", "All Core Features"]) should dynamically generate and return a ready-to-use pricing card element. The code should allow creating multiple cards by appending them to a container without repeating markup.
